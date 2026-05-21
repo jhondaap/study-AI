@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extractor de Sabiduría IA - Suite de Estudio Inteligente</title>
+    <!-- Tailwind CSS para diseño futurista -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Marked.js para formatear tablas y texto Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- html2pdf.js para exportar PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- FontAwesome para iconos modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+        }
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between">
+
+    <div class="w-full max-w-6xl mx-auto px-4 py-8 flex-grow">
+        <header class="flex flex-col md:flex-row justify-between items-center mb-8 pb-6 border-b border-slate-800 gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <i class="fa-solid fa-brain-circuit text-xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-cyan-400">
+                        Extractor de Sabiduría
+                    </h1>
+                    <p class="text-xs text-slate-400">Suite interactiva de estudio potenciada por Google Gemini</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    Listo para conectar
+                </span>
+                <button onclick="limpiarTodo()" class="text-xs bg-slate-900 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition flex items-center gap-1">
+                    <i class="fa-solid fa-rotate"></i> Limpiar App
+                </button>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Columna Izquierda: Entradas y Configuración (Lg: 5/12) -->
+            <section class="lg:col-span-5 flex flex-col gap-6">
+                <!-- Panel de API Key y Modelo -->
+                <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-5 shadow-xl backdrop-blur-sm">
+                    <h2 class="text-sm font-bold text-slate-200 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-cyan-400"></i> 
+                        1. Configurar Conexión
+                    </h2>
+                    
+                    <div class="flex flex-col gap-4">
+                        <div>
+                            <label for="apiKey" class="block text-xs font-semibold text-slate-400 mb-1.5">Google AI Studio API Key:</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                                    <i class="fa-solid fa-key"></i>
+                                </span>
+                                <input type="password" id="apiKey" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-10 py-2.5 text-xs focus:outline-none focus:border-cyan-500/50 text-slate-200 placeholder:text-slate-600 transition" placeholder="AIzaSy..." value="">
+                                <button onclick="toggleKeyVisibility()" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-300">
+                                    <i id="keyEyeIcon" class="fa-solid fa-eye-slash"></i>
+                                </button>
+                            </div>
+                            <span class="text-[10px] text-slate-500 mt-1 block">La clave se procesa localmente en tu navegador. No se almacena externamente.</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="modelSelect" class="block text-xs font-semibold text-slate-400 mb-1.5">Modelo Gemini:</label>
+                                <select id="modelSelect" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/50 transition">
+                                    <option value="gemini-1.5-flash">Gemini 1.5 Flash (Rápido)</option>
+                                    <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash (Recomendado)</option>
+                                    <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                                    <option value="gemini-1.5-pro">Gemini 1.5 Pro (Pesado)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="temperatureSelect" class="block text-xs font-semibold text-slate-400 mb-1.5">Creatividad:</label>
+                                <select id="temperatureSelect" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/50 transition">
+                                    <option value="0.2">0.2 - Muy Preciso</option>
+                                    <option value="0.4" selected>0.4 - Equilibrado</option>
+                                    <option value="0.7">0.7 - Creativo</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel de Carga de Texto -->
+                <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-5 shadow-xl flex-grow flex flex-col justify-between gap-4">
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-200 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-file-text text-indigo-400"></i>
+                            2. Material de Estudio
+                        </h2>
+                        
+                        <p class="text-xs text-slate-400 mb-3">Pega apuntes, capítulos de libros o transcripciones de clases que desees sintetizar.</p>
+                        
+                        <textarea id="inputText" rows="10" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs focus:outline-none focus:border-indigo-500/50 text-slate-300 placeholder:text-slate-600 resize-none transition" placeholder="Pega el material de estudio aquí... (Ejemplo: Las mitocondrias son los orgánulos celulares encargados de suministrar la mayor parte de la energía necesaria para la actividad celular...)"></textarea>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <!-- Botón de acción principal -->
+                        <button onclick="procesarMaterial()" id="btnProcesar" class="w-full bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white font-bold text-sm py-3.5 rounded-xl transition-all shadow-lg shadow-indigo-600/20 active:scale-[0.99] flex justify-center items-center gap-2.5">
+                            <i class="fa-solid fa-magic-wand-sparkles"></i>
+                            <span id="btnText">Extraer Sabiduría Completa</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Columna Derecha: Resultados y Visualizaciones (Lg: 7/12) -->
+            <section class="lg:col-span-7 flex flex-col">
+                <!-- Banner de advertencia (Si no hay resultados procesados) -->
+                <div id="noResultsBanner" class="bg-slate-900/30 border border-slate-850 border-dashed rounded-2xl p-12 text-center flex flex-col items-center justify-center gap-4 min-h-[400px]">
+                    <div class="w-16 h-16 rounded-full bg-slate-950 flex items-center justify-center text-slate-600 border border-slate-800">
+                        <i class="fa-solid fa-folder-open text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-400">Esperando material de entrada</h3>
+                        <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1">Configura tu API Key, pega tus apuntes en la sección izquierda y presiona el botón para procesar tus esquemas.</p>
+                    </div>
+                    <!-- Plantilla de prueba -->
+                    <button onclick="cargarTextoEjemplo()" class="text-xs px-3 py-1.5 bg-slate-900 hover:bg-slate-850 text-slate-300 rounded-lg border border-slate-800 transition">
+                        Cargar un texto de ejemplo
+                    </button>
+                </div>
+
+                <!-- Panel de Carga / Spinner -->
+                <div id="loadingPanel" class="hidden bg-slate-900/50 border border-slate-800 rounded-2xl p-12 text-center flex-col items-center justify-center gap-4 min-h-[400px]">
+                    <div class="relative">
+                        <div class="w-14 h-14 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-indigo-400">
+                            <i class="fa-solid fa-robot animate-pulse"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-200">Procesando con Gemini...</h3>
+                        <p id="loadingStatusText" class="text-xs text-slate-400 mt-1">Enviando prompt estructurado y esperando respuesta de Google API.</p>
+                        <div class="mt-4 max-w-xs mx-auto bg-slate-950 rounded-full h-1.5 overflow-hidden border border-slate-800">
+                            <div class="bg-indigo-500 h-full w-2/3 rounded-full animate-[shimmer_1.5s_infinite]" style="background-image: linear-gradient(90deg, #4cc9f0, #4f46e5, #4cc9f0); background-size: 200% 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenedor de Resultados (Oculto hasta recibir datos) -->
+                <div id="resultsWrapper" class="hidden flex flex-col gap-4">
+                    <!-- Pestañas de Navegación y Botón de PDF -->
+                    <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3">
+                        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-1.5 flex flex-wrap gap-1 shadow-md flex-grow">
+                            <button onclick="switchTab('resumen')" id="tab-resumen" class="flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 bg-indigo-600 text-white">
+                                <i class="fa-solid fa-align-left"></i> Resumen
+                            </button>
+                            <button onclick="switchTab('ideas')" id="tab-ideas" class="flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-850">
+                                <i class="fa-solid fa-list-check"></i> Ideas Clave
+                            </button>
+                            <button onclick="switchTab('tabla')" id="tab-tabla" class="flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-850">
+                                <i class="fa-solid fa-table-list"></i> Tabla Comparativa
+                            </button>
+                            <button onclick="switchTab('mapa')" id="tab-mapa" class="flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-850">
+                                <i class="fa-solid fa-diagram-project"></i> Mapa
+                            </button>
+                            <button onclick="switchTab('quiz')" id="tab-quiz" class="flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-850">
+                                <i class="fa-solid fa-circle-question"></i> Quiz
+                            </button>
+                        </div>
+                        <button onclick="exportarPDF()" class="bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-lg shadow-red-950/20 active:scale-[0.99] flex items-center justify-center gap-2 whitespace-nowrap self-stretch md:self-auto">
+                            <i class="fa-solid fa-file-pdf text-sm"></i> Exportar PDF de Estudio
+                        </button>
+                    </div>
+
+                    <!-- Contenido Pestaña: Resumen -->
+                    <div id="pane-resumen" class="tab-pane bg-slate-900 border border-slate-800 rounded-2xl p-6 min-h-[400px] flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-base font-bold text-cyan-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-file-invoice"></i> Resumen Ejecutivo
+                                </h3>
+                                <button onclick="copiarTextoElemento('textResumen')" class="text-[10px] bg-slate-950 border border-slate-800 hover:border-slate-700 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition flex items-center gap-1">
+                                    <i class="fa-solid fa-copy"></i> Copiar
+                                </button>
+                            </div>
+                            <div id="textResumen" class="text-slate-300 text-sm leading-relaxed space-y-4 whitespace-pre-wrap"></div>
+                        </div>
+                    </div>
+
+                    <!-- Contenido Pestaña: Ideas Clave -->
+                    <div id="pane-ideas" class="tab-pane hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 min-h-[400px]">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-base font-bold text-cyan-400 flex items-center gap-2">
+                                <i class="fa-solid fa-lightbulb"></i> Ideas Principales del Contenido
+                            </h3>
+                            <button onclick="copiarListaIdeas()" class="text-[10px] bg-slate-950 border border-slate-800 hover:border-slate-700 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition flex items-center gap-1">
+                                <i class="fa-solid fa-copy"></i> Copiar Lista
+                            </button>
+                        </div>
+                        <ul id="listIdeas" class="space-y-3">
+                            <!-- Inyectado dinámicamente -->
+                        </ul>
+                    </div>
+
+                    <!-- Contenido Pestaña: Tabla Comparativa (Markdown) -->
+                    <div id="pane-tabla" class="tab-pane hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 min-h-[400px]">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-base font-bold text-cyan-400 flex items-center gap-2">
+                                <i class="fa-solid fa-table"></i> Matriz y Tablas Estructuradas
+                            </h3>
+                            <button onclick="copiarTextoElemento('markdownTableContent')" class="text-[10px] bg-slate-950 border border-slate-800 hover:border-slate-700 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition flex items-center gap-1">
+                                <i class="fa-solid fa-code"></i> Copiar Raw
+                            </button>
+                        </div>
+                        
+                        <div class="overflow-x-auto w-full border border-slate-800/80 rounded-xl bg-slate-950 p-4">
+                            <div id="renderedTable" class="prose prose-invert max-w-none text-slate-300 text-xs table-container">
+                                <!-- Renderizado por marked.js -->
+                            </div>
+                        </div>
+                        
+                        <div id="markdownTableContent" class="hidden"></div>
+                    </div>
+
+                    <!-- Contenido Pestaña: Mapa Conceptual (Esquema Textual Inteligente) -->
+                    <div id="pane-mapa" class="tab-pane hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 min-h-[400px] flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-base font-bold text-cyan-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-diagram-project"></i> Diagrama Conceptual Jerárquico
+                                </h3>
+                                <button onclick="copiarTextoElemento('mapaTextContainer')" class="text-[10px] bg-slate-950 border border-slate-800 hover:border-slate-700 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition flex items-center gap-1">
+                                    <i class="fa-solid fa-copy"></i> Copiar Esquema
+                                </button>
+                            </div>
+                            
+                            <p class="text-xs text-slate-400 mb-4">Estructura de conexión lógica del material, ideal para visualizar los enlaces o copiar en herramientas de diagramación:</p>
+                            
+                            <pre id="mapaTextContainer" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs font-mono text-cyan-300/95 overflow-x-auto leading-relaxed max-h-[300px]"></pre>
+                        </div>
+                        
+                        <div class="mt-4 p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-xl flex items-start gap-3">
+                            <i class="fa-solid fa-circle-info text-indigo-400 text-sm mt-0.5"></i>
+                            <div class="text-[11px] text-slate-400">
+                                <strong>Tip Pro:</strong> El bloque superior usa sintaxis estructurada para resumir jerarquías de conceptos. Puedes usarlo directamente para repasar mapas de flujo.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contenido Pestaña: Cuestionario Interactivo -->
+                    <div id="pane-quiz" class="tab-pane hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 min-h-[400px] flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-base font-bold text-cyan-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-gamepad"></i> Cuestionario de Autoevaluación
+                                </h3>
+                                <button onclick="reiniciarQuiz()" class="text-[10px] bg-slate-950 border border-slate-800 hover:border-slate-700 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition flex items-center gap-1">
+                                    <i class="fa-solid fa-rotate-left"></i> Reintentar Todo
+                                </button>
+                            </div>
+                            
+                            <!-- Barra de progreso del cuestionario -->
+                            <div id="quizProgressContainer" class="mb-6 hidden">
+                                <div class="flex justify-between items-center mb-2 text-xs text-slate-400">
+                                    <span id="quizProgressText">Pregunta 1 de 10</span>
+                                    <span id="quizScoreProgress" class="font-semibold text-cyan-400">Puntos: 0/10</span>
+                                </div>
+                                <div class="w-full bg-slate-950 rounded-full h-1.5 overflow-hidden border border-slate-850">
+                                    <div id="quizProgressBar" class="bg-gradient-to-r from-cyan-500 to-indigo-500 h-full transition-all duration-300" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div id="quizContainer" class="space-y-6">
+                                <!-- Inyectado dinámicamente -->
+                            </div>
+                        </div>
+
+                        <!-- Botones de Navegación -->
+                        <div id="quizNavigation" class="flex justify-between items-center mt-6 hidden">
+                            <button id="btnQuizPrev" onclick="quizPrev()" class="text-xs bg-slate-950 border border-slate-800 hover:border-slate-700 px-4 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-chevron-left"></i> Anterior
+                            </button>
+                            <button id="btnQuizNext" onclick="quizNext()" class="text-xs bg-cyan-600 hover:bg-cyan-500 px-5 py-2.5 rounded-xl text-white font-bold disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+                                Siguiente <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Panel de Notificaciones Personalizado (Reemplazo de alert) -->
+        <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 border border-slate-800 text-slate-200 px-5 py-4 rounded-xl shadow-2xl flex items-center gap-3.5 max-w-sm">
+            <div id="toastIcon" class="w-8 h-8 rounded-lg flex items-center justify-center text-white"></div>
+            <div class="flex-grow">
+                <h4 id="toastTitle" class="text-xs font-bold text-white">Notificación</h4>
+                <p id="toastMessage" class="text-[11px] text-slate-400 mt-0.5">Detalles del mensaje.</p>
+            </div>
+            <button onclick="hideToast()" class="text-slate-500 hover:text-slate-300 text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Consola de Diagnóstico en Vivo (Esencial para debugging de API) -->
+        <section class="mt-8 bg-slate-950 border border-slate-850 rounded-2xl overflow-hidden shadow-2xl">
+            <div class="bg-slate-900/60 border-b border-slate-850 px-5 py-3 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
+                    <h3 class="text-xs font-bold text-slate-300 tracking-wide uppercase flex items-center gap-1.5">
+                        <i class="fa-solid fa-terminal text-indigo-400"></i>
+                        Consola del Sistema y Diagnóstico
+                    </h3>
+                </div>
+                <button onclick="clearConsoleLog()" class="text-[10px] text-slate-500 hover:text-slate-300 flex items-center gap-1 transition">
+                    <i class="fa-solid fa-trash-can"></i> Limpiar logs
+                </button>
+            </div>
+            
+            <div id="consoleLogs" class="p-4 code-font text-[11px] text-slate-400 bg-slate-950 max-h-40 overflow-y-auto space-y-2">
+                <div class="text-slate-500 flex items-center gap-2">
+                    <span>[20:00:00]</span> 
+                    <span class="px-1 bg-slate-900 border border-slate-800 rounded text-[9px] text-indigo-400">INFO</span>
+                    <span>Consola iniciada. La aplicación se ejecuta de manera local.</span>
+                </div>
+                <div class="text-slate-500 flex items-center gap-2">
+                    <span>[20:00:00]</span> 
+                    <span class="px-1 bg-slate-900 border border-slate-800 rounded text-[9px] text-indigo-400">INFO</span>
+                    <span>Listo para capturar eventos de red de Google AI Studio REST API.</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full bg-slate-950 border-t border-slate-900 py-4 text-center mt-12">
+        <p class="text-[11px] text-slate-500">Suite Extractor de Sabiduría v2.0 • Diseñado para Google AI Studio y despliegues con Antigravity</p>
+    </footer>
+
+    <script>
+        // Variables de estado
+        let globalJSONData = null;
+        let selectedAnswers = {};
+
+        // Función para logging en la consola integrada de la pantalla
+        function logToConsole(message, type = "INFO") {
+            const logsContainer = document.getElementById('consoleLogs');
+            const now = new Date();
+            const timeStr = `[${now.toTimeString().split(' ')[0]}]`;
+            
+            let colorClass = "text-slate-400";
+            let labelColor = "text-indigo-400";
+            
+            if (type === "ERROR") {
+                colorClass = "text-red-400 font-semibold";
+                labelColor = "text-red-400 bg-red-950/40 border-red-900/50";
+            } else if (type === "SUCCESS") {
+                colorClass = "text-emerald-400";
+                labelColor = "text-emerald-400 bg-emerald-950/40 border-emerald-900/50";
+            } else if (type === "WARN") {
+                colorClass = "text-amber-400";
+                labelColor = "text-amber-400 bg-amber-950/40 border-amber-900/50";
+            }
+
+            const newLog = document.createElement('div');
+            newLog.className = `flex items-start gap-2 ${colorClass}`;
+            newLog.innerHTML = `
+                <span class="text-slate-600 shrink-0">${timeStr}</span>
+                <span class="px-1.5 py-0.25 bg-slate-900 border border-slate-800 rounded text-[9px] font-bold shrink-0 ${labelColor}">${type}</span>
+                <span class="break-all">${message}</span>
+            `;
+            
+            logsContainer.appendChild(newLog);
+            logsContainer.scrollTop = logsContainer.scrollHeight;
+        }
+
+        function clearConsoleLog() {
+            const logsContainer = document.getElementById('consoleLogs');
+            logsContainer.innerHTML = `
+                <div class="text-slate-500 flex items-center gap-2">
+                    <span>[${new Date().toTimeString().split(' ')[0]}]</span> 
+                    <span class="px-1.5 py-0.25 bg-slate-900 border border-slate-800 rounded text-[9px] text-indigo-400 font-bold">INFO</span>
+                    <span>Historial de consola borrado por el usuario.</span>
+                </div>
+            `;
+        }
+
+        // Custom Toast UI
+        function showToast(title, message, status = "info") {
+            const toast = document.getElementById('toastNotification');
+            const icon = document.getElementById('toastIcon');
+            const titleEl = document.getElementById('toastTitle');
+            const msgEl = document.getElementById('toastMessage');
+
+            titleEl.innerText = title;
+            msgEl.innerText = message;
+
+            // Configurar colores de acuerdo al estado
+            if (status === "success") {
+                icon.className = "w-8 h-8 rounded-lg flex items-center justify-center bg-emerald-500 text-white";
+                icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else if (status === "error") {
+                icon.className = "w-8 h-8 rounded-lg flex items-center justify-center bg-red-500 text-white";
+                icon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+            } else {
+                icon.className = "w-8 h-8 rounded-lg flex items-center justify-center bg-indigo-500 text-white";
+                icon.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+            }
+
+            // Mostrar
+            toast.className = toast.className.replace('translate-y-20 opacity-0', 'translate-y-0 opacity-100');
+            
+            // Ocultar automáticamente en 5 segundos
+            setTimeout(() => {
+                hideToast();
+            }, 5000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toastNotification');
+            toast.className = toast.className.replace('translate-y-0 opacity-100', 'translate-y-20 opacity-0');
+        }
+
+        // Toggle visibilidad API Key
+        function toggleKeyVisibility() {
+            const keyInput = document.getElementById('apiKey');
+            const eyeIcon = document.getElementById('keyEyeIcon');
+            if (keyInput.type === "password") {
+                keyInput.type = "text";
+                eyeIcon.className = "fa-solid fa-eye";
+                logToConsole("Visibilidad de API Key activada.", "WARN");
+            } else {
+                keyInput.type = "password";
+                eyeIcon.className = "fa-solid fa-eye-slash";
+                logToConsole("Visibilidad de API Key desactivada.", "INFO");
+            }
+        }
+
+        // Cargar texto de ejemplo
+        function cargarTextoEjemplo() {
+            document.getElementById('inputText').value = `Las mitocondrias son los orgánulos celulares encargados de suministrar la mayor parte de la energía necesaria para la actividad celular (respiración celular). Actúan como centrales energéticas de la célula y sintetizan ATP a expensas de los carburantes metabólicos (glucosa, ácidos grasos y aminoácidos). La mitocondria presenta una membrana exterior permeable a la mayoría de las moléculas pequeñas e iones, y una membrana interior impermeable que se repliega para formar crestas. El descubrimiento de que las mitocondrias poseen su propio material genético (ADN mitocondrial) apoya fuertemente la teoría endosimbiótica, la cual propone que las mitocondrias se originaron a partir de bacterias aerobias ancestrales que fueron fagocitadas por células eucariotas primitivas y establecieron una relación de beneficio mutuo que se volvió obligatoria con el tiempo.`;
+            logToConsole("Texto de prueba sobre las mitocondrias cargado con éxito.", "INFO");
+            showToast("Ejemplo Cargado", "Hemos pegado un texto científico sobre las mitocondrias para tu prueba.", "info");
+        }
+
+        // Limpiar toda la aplicación
+        function limpiarTodo() {
+            document.getElementById('apiKey').value = "";
+            document.getElementById('inputText').value = "";
+            document.getElementById('resultsWrapper').classList.add('hidden');
+            document.getElementById('loadingPanel').classList.add('hidden');
+            document.getElementById('noResultsBanner').classList.remove('hidden');
+            globalJSONData = null;
+            selectedAnswers = {};
+            logToConsole("Aplicación restablecida por completo.", "WARN");
+            showToast("App Restablecida", "Todos los campos de datos y resultados han sido limpiados.", "info");
+        }
+
+        async function procesarMaterial() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const text = document.getElementById('inputText').value.trim();
+            const model = document.getElementById('modelSelect').value;
+            const temperature = parseFloat(document.getElementById('temperatureSelect').value);
+            
+            // Elementos visuales
+            const btn = document.getElementById('btnProcesar');
+            const btnText = document.getElementById('btnText');
+            const noResultsBanner = document.getElementById('noResultsBanner');
+            const loadingPanel = document.getElementById('loadingPanel');
+            const resultsWrapper = document.getElementById('resultsWrapper');
+            const loadingStatusText = document.getElementById('loadingStatusText');
+
+            // 1. Validaciones previas
+            logToConsole("Iniciando flujo de procesamiento de material...", "INFO");
+
+            if (!apiKey) {
+                logToConsole("Error de Validación: No se ha ingresado ninguna API Key de Google.", "ERROR");
+                showToast("Falta API Key", "Por favor introduce tu clave de API de Google AI Studio para continuar.", "error");
+                return;
+            }
+
+            if (!text) {
+                logToConsole("Error de Validación: El texto de estudio está completamente vacío.", "ERROR");
+                showToast("Falta Material de Estudio", "Debes pegar el texto que quieres estudiar en el recuadro.", "error");
+                return;
+            }
+
+            // Cambiar UI a modo de carga
+            btn.disabled = true;
+            btnText.innerText = "Conectando con Google...";
+            noResultsBanner.classList.add('hidden');
+            resultsWrapper.classList.add('hidden');
+            loadingPanel.classList.remove('hidden');
+            loadingPanel.classList.add('flex');
+            
+            logToConsole(`Preparando llamada REST API con modelo '${model}' y temp: ${temperature}`, "INFO");
+
+            // Configuración del System Instruction
+            const systemInstruction = `Eres un asistente de estudio de alto rendimiento. Tu tarea es analizar el material de estudio del usuario y devolver STRICTMENTE un JSON válido con esta estructura:
+{
+  "titulo": "Un título corto y profesional del tema del material de estudio.",
+  "resumen": "Resumen ejecutivo robusto de 3 párrafos del texto.",
+  "ideas_clave": ["Idea 1 corta e importante", "Idea 2", "Idea 3", "Idea 4", "Idea 5"],
+  "tabla_comparativa": "| Eje de Análisis | Detalle o Concepto A | Detalle o Concepto B |\\n|---|---|---|\\n| Clave | Explicación | Explicación |",
+  "mapa_conceptual": "TEMA PRINCIPAL\\n  └─ Subtema 1: Detalle corto\\n  └─ Subtema 2: Detalle corto\\n       └─ Detalle anidado",
+  "cuestionario": [
+    {
+      "pregunta": "¿Pregunta sobre un dato clave del texto?",
+      "opciones": ["A) Opción falsa", "B) Opción correcta", "C) Otra opción falsa"],
+      "respuesta_correcta": "B)"
+    },
+    {
+      "pregunta": "¿Segunda pregunta conceptual?",
+      "opciones": ["A) Opción falsa", "B) Opción falsa", "C) Opción correcta"],
+      "respuesta_correcta": "C)"
+    },
+    {
+      "pregunta": "¿Tercera pregunta relevante?",
+      "opciones": ["A) Opción correcta", "B) Opción falsa", "C) Opción falsa"],
+      "respuesta_correcta": "A)"
+    }
+  ]
+}
+
+REGLAS DE FORMATO CRÍTICAS:
+1. Responde ÚNICA Y EXCLUSIVAMENTE con un JSON plano y válido. No envíes bloques de código con markdown (\`\`\`json) en tu respuesta.
+2. La propiedad 'mapa_conceptual' debe ser una representación textual jerárquica con conectores planos y claros.
+3. La propiedad 'tabla_comparativa' debe ser una tabla estructurada válida en sintaxis Markdown.`;
+
+            // Construir Endpoint de Google AI Studio
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+            logToConsole("Realizando Fetch HTTP POST a generativelanguage.googleapis.com...", "INFO");
+            loadingStatusText.innerText = "Conectando con los servidores de Google API...";
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: text }] }],
+                        systemInstruction: { parts: [{ text: systemInstruction }] },
+                        generationConfig: { 
+                            responseMimeType: "application/json",
+                            temperature: temperature
+                        }
+                    })
+                });
+
+                logToConsole(`Respuesta HTTP recibida con código de estado: ${response.status} (${response.statusText})`, "INFO");
+
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => ({}));
+                    const errMsg = errData?.error?.message || response.statusText || "Error desconocido";
+                    const errCode = errData?.error?.code || response.status;
+                    
+                    logToConsole(`ERROR DE LA API DE GOOGLE (Código ${errCode}): ${errMsg}`, "ERROR");
+                    
+                    if (errCode === 400) {
+                        logToConsole("Solución: Revisa que tu API Key sea válida o que no tenga espacios extraños al inicio o al final.", "WARN");
+                    } else if (errCode === 403) {
+                        logToConsole("Solución: Tu API Key puede tener restricciones geográficas o estar deshabilitada en Google Cloud Console.", "WARN");
+                    } else if (errCode === 429) {
+                        logToConsole("Solución: Se excedió el límite de cuota gratuita. Espera un minuto antes de reintentar.", "WARN");
+                    }
+                    
+                    throw new Error(`Google API Error: ${errMsg}`);
+                }
+
+                loadingStatusText.innerText = "Parseando y formateando datos estructurados...";
+                const result = await response.json();
+                
+                // Extraer el texto de la respuesta de Gemini
+                if (!result.candidates || result.candidates.length === 0 || !result.candidates[0].content?.parts?.[0]?.text) {
+                    throw new Error("La API no devolvió contenido de texto estructurado válido.");
+                }
+
+                const jsonRawText = result.candidates[0].content.parts[0].text;
+                logToConsole("Cuerpo JSON plano extraído de la respuesta. Intentando parsear...", "INFO");
+
+                // Parsear a Objeto Javascript
+                try {
+                    globalJSONData = JSON.parse(jsonRawText);
+                    logToConsole("JSON parseado con éxito. Estructura de datos validada.", "SUCCESS");
+                } catch (jsonErr) {
+                    logToConsole("Error al procesar el JSON devuelto por el modelo. Intentando limpiar caracteres de control...", "WARN");
+                    // Intentar limpiar posibles markdown remanentes
+                    let cleanedText = jsonRawText.trim();
+                    if (cleanedText.startsWith("```json")) cleanedText = cleanedText.slice(7);
+                    if (cleanedText.startsWith("```")) cleanedText = cleanedText.slice(3);
+                    if (cleanedText.endsWith("```")) cleanedText = cleanedText.slice(0, -3);
+                    
+                    globalJSONData = JSON.parse(cleanedText);
+                    logToConsole("JSON parseado con éxito tras limpieza de formato.", "SUCCESS");
+                }
+
+                // Renderizar la información en la UI
+                renderResults();
+
+                // Cambiar visualización
+                loadingPanel.classList.add('hidden');
+                loadingPanel.classList.remove('flex');
+                resultsWrapper.classList.remove('hidden');
+                switchTab('resumen');
+                
+                showToast("¡Sabiduría Extraída!", "Tu material de estudio ha sido procesado con éxito.", "success");
+
+            } catch (error) {
+                logToConsole(`Error del flujo: ${error.message}`, "ERROR");
+                
+                // Regresar a la pantalla inicial
+                loadingPanel.classList.add('hidden');
+                loadingPanel.classList.remove('flex');
+                noResultsBanner.classList.remove('hidden');
+                
+                showToast("Fallo en la Solicitud", `${error.message}. Revisa la Consola de Diagnóstico abajo para detalles y soluciones.`, "error");
+            } finally {
+                btn.disabled = false;
+                btnText.innerText = "Extraer Sabiduría Completa";
+            }
+        }
+
+        let currentQuestionIndex = 0;
+
+        function renderResults() {
+            if (!globalJSONData) return;
+
+            // 1. Resumen
+            document.getElementById('textResumen').innerText = globalJSONData.resumen || "No se pudo generar un resumen.";
+
+            // 2. Ideas Clave
+            const ideasList = document.getElementById('listIdeas');
+            ideasList.innerHTML = '';
+            
+            const ideasArr = globalJSONData.ideas_clave || [];
+            if (ideasArr.length === 0) {
+                ideasList.innerHTML = '<li class="text-slate-500 text-xs">No se extrajeron ideas clave.</li>';
+            } else {
+                ideasArr.forEach((idea, index) => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-start gap-3 bg-slate-950/60 border border-slate-800/80 p-3.5 rounded-xl text-slate-300 text-xs leading-relaxed";
+                    li.innerHTML = `
+                        <span class="w-6 h-6 rounded-lg bg-indigo-500/10 text-indigo-400 font-bold flex items-center justify-center text-[10px] border border-indigo-500/20 shrink-0 mt-0.5">
+                            ${index + 1}
+                        </span>
+                        <span>${idea}</span>
+                    `;
+                    ideasList.appendChild(li);
+                });
+            }
+
+            // 3. Tabla Comparativa (Markdown renderizado con Marked.js)
+            const mdTable = globalJSONData.tabla_comparativa || "No hay matriz comparativa disponible.";
+            document.getElementById('markdownTableContent').innerText = mdTable;
+            
+            if (typeof marked !== 'undefined') {
+                document.getElementById('renderedTable').innerHTML = marked.parse(mdTable);
+                // Darle estilos custom a la tabla HTML renderizada
+                const tableElements = document.querySelectorAll('#renderedTable table');
+                tableElements.forEach(table => {
+                    table.className = "w-full border-collapse border border-slate-800 text-left text-xs bg-slate-950 rounded-lg overflow-hidden";
+                });
+                const thElements = document.querySelectorAll('#renderedTable th');
+                thElements.forEach(th => {
+                    th.className = "border border-slate-800 bg-slate-900/80 px-3 py-2 text-slate-200 font-bold";
+                });
+                const tdElements = document.querySelectorAll('#renderedTable td');
+                tdElements.forEach(td => {
+                    td.className = "border border-slate-800 px-3 py-2 text-slate-400";
+                });
+            } else {
+                document.getElementById('renderedTable').innerHTML = `<pre class="text-xs text-slate-500 whitespace-pre-wrap">${mdTable}</pre>`;
+            }
+
+            // 4. Mapa Conceptual (Esquema estructural de texto)
+            document.getElementById('mapaTextContainer').innerText = globalJSONData.mapa_conceptual || "No hay mapa conceptual disponible.";
+
+            // 5. Cuestionario de Autoevaluación
+            selectedAnswers = {};
+            currentQuestionIndex = 0;
+            buildQuiz();
+        }
+
+        function buildQuiz() {
+            const container = document.getElementById('quizContainer');
+            const progressContainer = document.getElementById('quizProgressContainer');
+            const navigation = document.getElementById('quizNavigation');
+            
+            container.innerHTML = '';
+            
+            const quizQuestions = globalJSONData?.cuestionario || [];
+            if (quizQuestions.length === 0) {
+                container.innerHTML = '<div class="text-slate-500 text-xs text-center py-6">El modelo no incluyó un cuestionario en su respuesta.</div>';
+                progressContainer.classList.add('hidden');
+                navigation.classList.add('hidden');
+                return;
+            }
+
+            // Si ya respondimos todas las preguntas y estamos en la pantalla final
+            if (currentQuestionIndex >= quizQuestions.length) {
+                showQuizSummary();
+                return;
+            }
+
+            // Mostrar la barra de progreso y la navegación
+            progressContainer.classList.remove('hidden');
+            navigation.classList.remove('hidden');
+
+            // Actualizar la barra de progreso
+            const total = quizQuestions.length;
+            const progressPercent = (currentQuestionIndex / total) * 100;
+            document.getElementById('quizProgressText').innerText = `Pregunta ${currentQuestionIndex + 1} de ${total}`;
+            document.getElementById('quizProgressBar').style.width = `${progressPercent}%`;
+            
+            // Mostrar puntaje actual acumulado
+            let correctCount = 0;
+            for (let i = 0; i < total; i++) {
+                if (selectedAnswers[i] !== undefined) {
+                    const q = quizQuestions[i];
+                    if (selectedAnswers[i] === q.respuesta_correcta) {
+                        correctCount++;
+                    }
+                }
+            }
+            document.getElementById('quizScoreProgress').innerText = `Puntos: ${correctCount}/${total}`;
+
+            // Actualizar estado de los botones de navegación
+            const btnPrev = document.getElementById('btnQuizPrev');
+            const btnNext = document.getElementById('btnQuizNext');
+
+            btnPrev.disabled = currentQuestionIndex === 0;
+            
+            // Habilitar "Siguiente" o "Finalizar" solo si ya se respondió esta pregunta
+            const hasAnsweredCurrent = selectedAnswers[currentQuestionIndex] !== undefined;
+            btnNext.disabled = !hasAnsweredCurrent;
+
+            if (currentQuestionIndex === total - 1) {
+                btnNext.innerHTML = `Finalizar <i class="fa-solid fa-flag-checkered"></i>`;
+                btnNext.className = "text-xs bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 rounded-xl text-white font-bold disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5 shadow-lg shadow-indigo-600/20";
+            } else {
+                btnNext.innerHTML = `Siguiente <i class="fa-solid fa-chevron-right"></i>`;
+                btnNext.className = "text-xs bg-cyan-600 hover:bg-cyan-500 px-5 py-2.5 rounded-xl text-white font-bold disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5";
+            }
+
+            // Renderizar la pregunta actual
+            const q = quizQuestions[currentQuestionIndex];
+            const qCard = document.createElement('div');
+            qCard.className = "bg-slate-950/60 border border-slate-850 p-6 rounded-xl flex flex-col gap-4 transition-all duration-300";
+            
+            // Header de la pregunta
+            const header = document.createElement('div');
+            header.className = "flex items-start gap-2.5";
+            header.innerHTML = `
+                <span class="px-2 py-1 bg-cyan-500/10 border border-cyan-500/20 rounded text-[9px] font-bold text-cyan-400 uppercase tracking-wider shrink-0 mt-0.5">
+                    Pregunta ${currentQuestionIndex + 1}
+                </span>
+                <h4 class="text-sm font-bold text-slate-200 leading-relaxed">${q.pregunta}</h4>
+            `;
+            qCard.appendChild(header);
+
+            // Opciones de respuesta
+            const optionsList = document.createElement('div');
+            optionsList.className = "flex flex-col gap-2.5";
+            
+            q.opciones.forEach((op) => {
+                const btnOp = document.createElement('button');
+                // Valores de identificación
+                const opLetterMatch = op.trim().match(/^([A-C])\)/);
+                const opLetter = opLetterMatch ? opLetterMatch[1] + ")" : "";
+                
+                btnOp.id = `q-${currentQuestionIndex}-op-${opLetter}`;
+                
+                // Si ya fue respondida, aplicar los estilos correspondientes
+                if (hasAnsweredCurrent) {
+                    btnOp.disabled = true;
+                    const selectedLetter = selectedAnswers[currentQuestionIndex];
+                    const isCorrect = opLetter === q.respuesta_correcta;
+                    const isSelected = opLetter === selectedLetter;
+                    
+                    if (isSelected && isCorrect) {
+                        btnOp.className = "w-full text-left text-xs p-3.5 bg-emerald-950/40 border border-emerald-800 rounded-xl text-emerald-400 font-medium transition flex items-center justify-between";
+                        btnOp.innerHTML = `<span>${op}</span> <i class="fa-solid fa-circle-check text-emerald-400"></i>`;
+                    } else if (isSelected && !isCorrect) {
+                        btnOp.className = "w-full text-left text-xs p-3.5 bg-red-950/40 border border-red-800 rounded-xl text-red-400 transition flex items-center justify-between";
+                        btnOp.innerHTML = `<span>${op}</span> <i class="fa-solid fa-circle-xmark text-red-400"></i>`;
+                    } else if (isCorrect) {
+                        // Resaltar la respuesta que era correcta
+                        btnOp.className = "w-full text-left text-xs p-3.5 bg-emerald-950/20 border border-emerald-900/50 rounded-xl text-emerald-500 transition flex items-center justify-between";
+                        btnOp.innerHTML = `<span>${op}</span> <i class="fa-regular fa-circle-check text-emerald-500"></i>`;
+                    } else {
+                        btnOp.className = "w-full text-left text-xs p-3.5 bg-slate-900/40 border border-slate-850 rounded-xl text-slate-500 transition flex items-center justify-between";
+                        btnOp.innerHTML = `<span>${op}</span> <i class="fa-regular fa-circle text-[10px] text-slate-700"></i>`;
+                    }
+                } else {
+                    // Estado inicial sin responder
+                    btnOp.className = "w-full text-left text-xs p-3.5 bg-slate-900 border border-slate-800 rounded-xl text-slate-300 hover:text-slate-100 hover:bg-slate-850/60 transition-all duration-200 flex items-center justify-between active:scale-[0.995]";
+                    btnOp.innerHTML = `<span>${op}</span> <i class="fa-regular fa-circle text-[10px] text-slate-500"></i>`;
+                    btnOp.onclick = () => selectOption(currentQuestionIndex, opLetter, btnOp, q.respuesta_correcta);
+                }
+                
+                optionsList.appendChild(btnOp);
+            });
+            
+            qCard.appendChild(optionsList);
+
+            // Bloque para mostrar retroalimentación
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.id = `q-${currentQuestionIndex}-feedback`;
+            
+            if (hasAnsweredCurrent) {
+                const selectedLetter = selectedAnswers[currentQuestionIndex];
+                const isCorrect = selectedLetter === q.respuesta_correcta;
+                feedbackDiv.className = isCorrect 
+                    ? "text-[11px] p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center gap-2"
+                    : "text-[11px] p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 flex items-center gap-2";
+                
+                feedbackDiv.innerHTML = isCorrect
+                    ? `<i class="fa-solid fa-square-check text-xs"></i> <span><strong>¡Correcto!</strong> Excelente deducción del material estudiado.</span>`
+                    : `<i class="fa-solid fa-triangle-exclamation text-xs"></i> <span><strong>Incorrecto.</strong> La respuesta correcta era la opción ${q.respuesta_correcta}.</span>`;
+            } else {
+                feedbackDiv.className = "hidden text-[11px] p-3 rounded-lg border flex items-center gap-2";
+            }
+            
+            qCard.appendChild(feedbackDiv);
+            container.appendChild(qCard);
+        }
+
+        function selectOption(qIndex, selectedLetter, buttonElement, correctAnswer) {
+            if (selectedAnswers[qIndex] !== undefined) return;
+
+            selectedAnswers[qIndex] = selectedLetter;
+            logToConsole(`Pregunta ${qIndex + 1}: Seleccionaste ${selectedLetter}. Respuesta correcta: ${correctAnswer}`, "INFO");
+
+            // Deshabilitar todos los botones de esta pregunta e iluminar
+            const quizQuestions = globalJSONData.cuestionario || [];
+            const q = quizQuestions[qIndex];
+            
+            q.opciones.forEach((op) => {
+                const opLetterMatch = op.trim().match(/^([A-C])\)/);
+                const opLetter = opLetterMatch ? opLetterMatch[1] + ")" : "";
+                const btn = document.getElementById(`q-${qIndex}-op-${opLetter}`);
+                if (btn) btn.disabled = true;
+            });
+
+            const isCorrect = selectedLetter === correctAnswer;
+            const feedback = document.getElementById(`q-${qIndex}-feedback`);
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                buttonElement.className = "w-full text-left text-xs p-3.5 bg-emerald-950/40 border border-emerald-800 rounded-xl text-emerald-400 font-medium transition flex items-center justify-between";
+                buttonElement.querySelector('i').className = "fa-solid fa-circle-check text-emerald-400";
+                
+                feedback.className = "text-[11px] p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center gap-2";
+                feedback.innerHTML = `<i class="fa-solid fa-square-check text-xs"></i> <span><strong>¡Correcto!</strong> Excelente deducción del material estudiado.</span>`;
+            } else {
+                buttonElement.className = "w-full text-left text-xs p-3.5 bg-red-950/40 border border-red-800 rounded-xl text-red-400 transition flex items-center justify-between";
+                buttonElement.querySelector('i').className = "fa-solid fa-circle-xmark text-red-400";
+                
+                // Resaltar en verde la respuesta que sí era correcta
+                const correctButton = document.getElementById(`q-${qIndex}-op-${correctAnswer}`);
+                if (correctButton) {
+                    correctButton.className = "w-full text-left text-xs p-3.5 bg-emerald-950/20 border border-emerald-900/50 rounded-xl text-emerald-500 transition flex items-center justify-between";
+                    correctButton.querySelector('i').className = "fa-regular fa-circle-check text-emerald-500";
+                }
+
+                feedback.className = "text-[11px] p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 flex items-center gap-2";
+                feedback.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-xs"></i> <span><strong>Incorrecto.</strong> La respuesta correcta era la opción ${correctAnswer}.</span>`;
+            }
+
+            // Habilitar botón de "Siguiente" / "Finalizar" tras responder
+            document.getElementById('btnQuizNext').disabled = false;
+            
+            // Actualizar puntaje en la barra de progreso
+            const total = quizQuestions.length;
+            let correctCount = 0;
+            for (let i = 0; i < total; i++) {
+                if (selectedAnswers[i] !== undefined) {
+                    const question = quizQuestions[i];
+                    if (selectedAnswers[i] === question.respuesta_correcta) {
+                        correctCount++;
+                    }
+                }
+            }
+            document.getElementById('quizScoreProgress').innerText = `Puntos: ${correctCount}/${total}`;
+        }
+
+        function quizPrev() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                buildQuiz();
+            }
+        }
+
+        function quizNext() {
+            const quizQuestions = globalJSONData?.cuestionario || [];
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                buildQuiz();
+            } else if (currentQuestionIndex === quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                buildQuiz(); // Esto mostrará el resumen
+            }
+        }
+
+        function showQuizSummary() {
+            const container = document.getElementById('quizContainer');
+            const progressContainer = document.getElementById('quizProgressContainer');
+            const navigation = document.getElementById('quizNavigation');
+            
+            progressContainer.classList.add('hidden');
+            navigation.classList.add('hidden');
+
+            const quizQuestions = globalJSONData?.cuestionario || [];
+            const total = quizQuestions.length;
+            
+            let correctCount = 0;
+            quizQuestions.forEach((q, i) => {
+                if (selectedAnswers[i] === q.respuesta_correcta) {
+                    correctCount++;
+                }
+            });
+
+            const scorePercent = Math.round((correctCount / total) * 100);
+            
+            // Mensaje motivacional según el porcentaje obtenido
+            let messageTitle = "¡Cuestionario Completado!";
+            let messageDesc = `Has respondido las ${total} preguntas de autoevaluación.`;
+            let borderClass = "border-indigo-500/30";
+            let textClass = "text-indigo-400";
+            let bgGradient = "from-indigo-600/10 to-cyan-500/10";
+            
+            if (scorePercent >= 80) {
+                messageTitle = "¡Excelente rendimiento! 🌟";
+                messageDesc = "Has dominado casi todo el material. ¡Sigue así!";
+                borderClass = "border-emerald-500/30";
+                textClass = "text-emerald-400";
+                bgGradient = "from-emerald-600/10 to-teal-500/10";
+            } else if (scorePercent >= 50) {
+                messageTitle = "¡Buen esfuerzo! 👍";
+                messageDesc = "Tienes un buen entendimiento básico, pero repasar te ayudará a asegurar el tema.";
+                borderClass = "border-amber-500/30";
+                textClass = "text-amber-400";
+                bgGradient = "from-amber-600/10 to-orange-500/10";
+            } else {
+                messageTitle = "Necesitas repasar 📚";
+                messageDesc = "Te recomendamos leer nuevamente el resumen y las ideas clave antes de volver a intentarlo.";
+                borderClass = "border-red-500/30";
+                textClass = "text-red-400";
+                bgGradient = "from-red-600/10 to-rose-500/10";
+            }
+
+            container.innerHTML = `
+                <div class="bg-gradient-to-br ${bgGradient} border ${borderClass} rounded-2xl p-8 text-center flex flex-col items-center gap-5 max-w-md mx-auto my-4 shadow-xl">
+                    <div class="w-20 h-20 rounded-full bg-slate-950 flex items-center justify-center border border-slate-800 shadow-inner relative">
+                        <span class="text-xl font-black ${textClass}">${scorePercent}%</span>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-100">${messageTitle}</h3>
+                        <p class="text-xs text-slate-400 mt-1 max-w-xs">${messageDesc}</p>
+                    </div>
+                    
+                    <div class="bg-slate-950/80 border border-slate-900 rounded-xl px-5 py-3.5 w-full flex justify-around text-xs">
+                        <div>
+                            <span class="block text-slate-500 font-medium">Puntaje</span>
+                            <strong class="text-sm text-slate-200 font-bold">${correctCount} / ${total}</strong>
+                        </div>
+                        <div class="w-[1px] bg-slate-900"></div>
+                        <div>
+                            <span class="block text-slate-500 font-medium">Correctas</span>
+                            <strong class="text-sm text-emerald-400 font-bold">${correctCount}</strong>
+                        </div>
+                        <div class="w-[1px] bg-slate-900"></div>
+                        <div>
+                            <span class="block text-slate-500 font-medium">Incorrectas</span>
+                            <strong class="text-sm text-red-400 font-bold">${total - correctCount}</strong>
+                        </div>
+                    </div>
+                    
+                    <button onclick="reiniciarQuiz()" class="w-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> Reintentar Cuestionario
+                    </button>
+                </div>
+            `;
+        }
+
+        function reiniciarQuiz() {
+            logToConsole("Reiniciando cuestionario interactivo...", "INFO");
+            selectedAnswers = {};
+            currentQuestionIndex = 0;
+            buildQuiz();
+            showToast("Quiz Reiniciado", "Puedes responder nuevamente las preguntas.", "info");
+        }
+
+        // Función de Exportación a PDF de Estudio
+        function exportarPDF() {
+            if (!globalJSONData) {
+                showToast("Sin Datos", "No hay información procesada para exportar.", "error");
+                return;
+            }
+
+            logToConsole("Iniciando exportación de PDF de Estudio...", "INFO");
+            showToast("Generando PDF", "Preparando el documento para descarga...", "info");
+
+            // Crear un contenedor temporal en el DOM para la captura del PDF
+            const printArea = document.createElement('div');
+            printArea.id = 'pdfPrintArea';
+            
+            // Estilos para el contenedor (fondo blanco para impresión limpia, tipografía profesional)
+            printArea.style.padding = '40px';
+            printArea.style.backgroundColor = '#ffffff';
+            printArea.style.color = '#1e293b';
+            printArea.style.fontFamily = "'Plus Jakarta Sans', sans-serif";
+            printArea.style.fontSize = '12px';
+            printArea.style.lineHeight = '1.6';
+
+            // Título del Estudio
+            const tituloEstudio = globalJSONData.titulo || "Reporte de Estudio Inteligente";
+            
+            // Generar el contenido HTML del PDF consolidado
+            let htmlContent = `
+                <div style="border-bottom: 2px solid #4f46e5; padding-bottom: 15px; margin-bottom: 30px;">
+                    <h1 style="font-size: 24px; font-weight: 800; color: #1e1b4b; margin: 0; line-height: 1.2;">${tituloEstudio}</h1>
+                    <p style="font-size: 10px; color: #64748b; margin: 5px 0 0 0; text-transform: uppercase; letter-spacing: 1px;">Material de Estudio Consolidado • Generado por Extractor de Sabiduría IA</p>
+                </div>
+                
+                <!-- 1. Resumen Ejecutivo -->
+                <div style="margin-bottom: 30px; page-break-inside: avoid;">
+                    <h2 style="font-size: 16px; font-weight: 700; color: #4f46e5; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 12px;">
+                        Resumen Ejecutivo
+                    </h2>
+                    <div style="color: #334155; font-size: 11px; text-align: justify; white-space: pre-wrap;">${globalJSONData.resumen || "No se pudo generar un resumen."}</div>
+                </div>
+
+                <!-- 2. Ideas Clave -->
+                <div style="margin-bottom: 30px; page-break-inside: avoid;">
+                    <h2 style="font-size: 16px; font-weight: 700; color: #4f46e5; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 12px;">
+                        Ideas Clave
+                    </h2>
+                    <ul style="padding-left: 20px; margin: 0; color: #334155;">
+            `;
+
+            const ideas = globalJSONData.ideas_clave || [];
+            if (ideas.length === 0) {
+                htmlContent += `<li style="margin-bottom: 8px; font-size: 11px; color: #64748b;">No se extrajeron ideas clave.</li>`;
+            } else {
+                ideas.forEach(idea => {
+                    htmlContent += `<li style="margin-bottom: 8px; font-size: 11px;">${idea}</li>`;
+                });
+            }
+
+            htmlContent += `
+                    </ul>
+                </div>
+                
+                <!-- 3. Tabla Comparativa -->
+                <div style="margin-bottom: 30px; page-break-inside: avoid;">
+                    <h2 style="font-size: 16px; font-weight: 700; color: #4f46e5; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 12px;">
+                        Tabla Comparativa
+                    </h2>
+                    <div class="pdf-table-wrapper" style="overflow-x: auto;">
+                        ${document.getElementById('renderedTable').innerHTML}
+                    </div>
+                </div>
+
+                <!-- 4. Mapa Conceptual -->
+                <div style="margin-bottom: 30px; page-break-inside: avoid;">
+                    <h2 style="font-size: 16px; font-weight: 700; color: #4f46e5; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 12px;">
+                        Mapa Conceptual
+                    </h2>
+                    <pre style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #0f172a; white-space: pre-wrap; margin: 0; line-height: 1.4;">${globalJSONData.mapa_conceptual || "No hay mapa conceptual disponible."}</pre>
+                </div>
+            `;
+
+            // 5. Cuestionario Completo (Indicando las respuestas correctas para estudiar en papel)
+            const cuestionario = globalJSONData.cuestionario || [];
+            if (cuestionario.length > 0) {
+                htmlContent += `
+                    <div style="margin-bottom: 30px; page-break-before: always;">
+                        <h2 style="font-size: 16px; font-weight: 700; color: #4f46e5; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 15px;">
+                            Cuestionario de Autoevaluación
+                        </h2>
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                `;
+
+                cuestionario.forEach((q, idx) => {
+                    htmlContent += `
+                        <div style="page-break-inside: avoid; border-left: 3px solid #cbd5e1; padding-left: 15px; margin-bottom: 10px;">
+                            <h4 style="font-size: 12px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">Pregunta ${idx + 1}: ${q.pregunta}</h4>
+                            <ul style="list-style-type: none; padding: 0; margin: 0 0 8px 0;">
+                    `;
+
+                    q.opciones.forEach(op => {
+                        // Comprobar si esta opción es la correcta
+                        const opLetterMatch = op.trim().match(/^([A-C])\)/);
+                        const opLetter = opLetterMatch ? opLetterMatch[1] + ")" : "";
+                        const isCorrect = opLetter === q.respuesta_correcta;
+
+                        if (isCorrect) {
+                            htmlContent += `<li style="font-size: 11px; padding: 4px 8px; margin-bottom: 4px; background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; color: #15803d; font-weight: 600;">${op} (Respuesta Correcta)</li>`;
+                        } else {
+                            htmlContent += `<li style="font-size: 11px; padding: 4px 8px; margin-bottom: 4px; color: #475569;">${op}</li>`;
+                        }
+                    });
+
+                    htmlContent += `
+                            </ul>
+                        </div>
+                    `;
+                });
+
+                htmlContent += `
+                        </div>
+                    </div>
+                `;
+            }
+
+            printArea.innerHTML = htmlContent;
+
+            // Agregar estilos CSS para las tablas en el PDF (para forzar colores de texto e impresión)
+            const styleTag = document.createElement('style');
+            styleTag.innerHTML = `
+                #pdfPrintArea table {
+                    width: 100% !important;
+                    border-collapse: collapse !important;
+                    margin-top: 10px !important;
+                    margin-bottom: 10px !important;
+                }
+                #pdfPrintArea th {
+                    background-color: #f1f5f9 !important;
+                    color: #1e293b !important;
+                    border: 1px solid #cbd5e1 !important;
+                    padding: 8px !important;
+                    font-weight: 700 !important;
+                    text-align: left !important;
+                    font-size: 10px !important;
+                }
+                #pdfPrintArea td {
+                    color: #334155 !important;
+                    border: 1px solid #cbd5e1 !important;
+                    padding: 8px !important;
+                    font-size: 10px !important;
+                }
+            `;
+            printArea.appendChild(styleTag);
+
+            // Adjuntar temporalmente al DOM para que html2pdf lo renderice correctamente
+            document.body.appendChild(printArea);
+
+            // Opciones para html2pdf
+            const opt = {
+                margin:       10,
+                filename:     `${tituloEstudio.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_estudio.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, letterRendering: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Ejecutar la generación del PDF
+            html2pdf().from(printArea).set(opt).save().then(() => {
+                // Remover el contenedor del DOM tras completar
+                document.body.removeChild(printArea);
+                logToConsole("PDF de Estudio exportado y descargado correctamente.", "SUCCESS");
+                showToast("PDF Exportado", "La descarga del PDF de estudio ha comenzado.", "success");
+            }).catch(err => {
+                if (document.getElementById('pdfPrintArea')) {
+                    document.body.removeChild(printArea);
+                }
+                logToConsole(`Error al generar el PDF: ${err.message}`, "ERROR");
+                showToast("Error de PDF", "No se pudo generar el archivo PDF.", "error");
+            });
+        }
+
+        function switchTab(tabName) {
+            // Ocultar todos los páneles
+            document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+            
+            // Quitar clases activas de todos los botones de pestañas
+            const tabs = ['resumen', 'ideas', 'tabla', 'mapa', 'quiz'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById('tab-' + tab);
+                btn.className = "flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-850";
+            });
+
+            // Mostrar panel seleccionado
+            document.getElementById('pane-' + tabName).classList.remove('hidden');
+            
+            // Poner activo el botón de la pestaña seleccionada
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.className = "flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-lg shadow-indigo-600/10";
+            
+            logToConsole(`Navegación: Pestaña '${tabName}' abierta.`, "INFO");
+        }
+
+        // Funciones auxiliares de copiado en Portapapeles (con fallback para iframe seguro)
+        function copiarTextoElemento(elementId) {
+            const el = document.getElementById(elementId);
+            const textToCopy = el.innerText || el.textContent;
+            
+            ejecutarCopiado(textToCopy);
+        }
+
+        function copiarListaIdeas() {
+            const ideasArr = globalJSONData?.ideas_clave || [];
+            if (ideasArr.length === 0) return;
+            
+            const textToCopy = ideasArr.map((idea, idx) => `${idx + 1}. ${idea}`).join('\n');
+            ejecutarCopiado(textToCopy);
+        }
+
+        function ejecutarCopiado(text) {
+            // Creamos un textarea temporal para document.execCommand('copy') ya que navigator.clipboard puede fallar en iFrames/sandboxes
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = text;
+            tempTextArea.style.position = "fixed";  // Evita scroll molesto
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    logToConsole("Contenido copiado al portapapeles con éxito.", "SUCCESS");
+                    showToast("Copiado con éxito", "El contenido se ha guardado en tu portapapeles.", "success");
+                } else {
+                    throw new Error("No se pudo copiar.");
+                }
+            } catch (err) {
+                logToConsole(`Fallo al copiar contenido: ${err.message}`, "ERROR");
+                showToast("Fallo al Copiar", "Usa la selección manual en pantalla.", "error");
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+    </script>
+</body>
+</html>
